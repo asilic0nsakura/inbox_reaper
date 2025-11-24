@@ -1,0 +1,58 @@
+from pathlib import Path
+
+# Define the sample prompt with realistic folder classification examples
+prompt_template = """
+You are an inbox triage assistant. Classify emails into actionable categories like 'delete', 'archive', or 'move'.
+Use the following format for each rule:
+{{
+  "action": "delete" | "archive" | "move",
+  "folder": "folder name if move, or null",
+  "criteria": {{
+    "sender_contains": "string",
+    "subject_contains": "string",
+    "snippet_contains": "string"
+  }},
+  "count": estimated number of matches
+}}
+
+Available folders: {folders}
+
+Here are some examples:
+
+Example 1:
+From: marketing@newegg.com
+Subject: $1999.99 Xidax X6 Gaming PC!
+Snippet: 8TB Internal Hard Drive and more.
+
+→ Move to 'Promos'
+
+Example 2:
+From: billing@utilitycorp.com
+Subject: Utility bill due May 5
+Snippet: Your payment of $210.32 is due...
+
+→ Move to 'Utilities'
+
+Example 3:
+From: noreply@randomspam.net
+Subject:
+Snippet: Get rich fast with this one trick!
+
+→ Delete
+
+Example 4:
+From: gusto@payroll.com
+Subject: You got paid by Some Company!
+Snippet: Your deposit of $2,103.21 has been processed...
+
+→ Move to 'Income'
+
+Respond only with **valid JSON** matching the structure above and nothing else.
+"""
+
+# Save to a file
+output_path = Path("/mnt/data/prompt_template.txt")
+output_path.write_text(prompt_template.strip())
+
+output_path.name
+
